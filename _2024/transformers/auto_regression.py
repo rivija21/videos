@@ -197,7 +197,7 @@ class SimpleAutogregression(InteractiveScene):
 
         return bar_groups
 
-    def animate_text_input(self, text_mob, machine, position_text_over_machine=True, added_anims=[]):
+    def animate_text_input(self, text_mob, machine, position_text_over_machine=True, added_anims=[], lag_ratio=0.02):
         blocks = machine[0]
         text_copy = text_mob.copy()
         if position_text_over_machine:
@@ -211,7 +211,7 @@ class SimpleAutogregression(InteractiveScene):
             Transform(
                 text_copy,
                 VGroup(VectorizedPoint(machine.get_top())),
-                lag_ratio=0.02,
+                lag_ratio=lag_ratio,
                 run_time=1,
                 path_arc=-45 * DEGREES,
                 remover=True,

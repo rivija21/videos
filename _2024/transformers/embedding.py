@@ -106,9 +106,9 @@ def get_direction_lines(axes, direction, n_lines=500, color=YELLOW, line_length=
     lines.set_color(color)
     for line in lines:
         line.move_to(axes.c2p(
-            random.uniform(*axes.x_range),
-            random.uniform(*axes.y_range),
-            random.uniform(*axes.z_range),
+            random.uniform(*axes.x_range[:2]),
+            random.uniform(*axes.y_range[:2]),
+            random.uniform(*axes.z_range[:2]),
         ))
     return lines
 
@@ -1960,7 +1960,6 @@ class DotProductWithPluralDirection(InteractiveScene):
         lil_word.next_to(dot, RIGHT, buff=0)
         equation_group.next_to(dot, RIGHT, buff=0, submobject_to_align=brace)
 
-        globals().update(locals())
         self.play(
             top_eq.animate.scale(0.75).to_corner(UR),
             TransformFromCopy(gen_lhs, eq_lhs[0]),
@@ -2582,7 +2581,7 @@ class SimpleSpaceExample(InteractiveScene):
         vect.set_color(BLUE)
         vect.always.set_perpendicular_to_camera(self.frame)
         label = Text("you", font_size=24)
-        # label = Text("bank", font_size=24).set_backstroke(BLACK, 5)
+        # label = Text("Photo", font_size=24).set_backstroke(BLACK, 5)
         label.rotate(PI / 2, RIGHT)
         label.next_to(vect.get_center(), OUT + LEFT, buff=0)
 
@@ -2624,9 +2623,14 @@ class SimpleSpaceExample(InteractiveScene):
 
         # Specific ideas added onto "you"
         ideas = VGroup(
+            # Text("Astronaut"),
+            # Text("Riding a Horse"),
+            # Text("On the moon"),
+            #
             Text("needs an adjective next"),
             Text("preceded by \"that which does not kill\""),
             Text("related to growth and strength"),
+            #
             # Text("River bank"),
             # Text("Beginning of a story"),
             # Text("Establishing a setting"),
@@ -2785,7 +2789,6 @@ class MJSpace(SimpleSpaceExample):
             LaggedStartMap(GrowArrow, arrows, lag_ratio=0.1),
         )
         self.wait()
-        globals().update(locals())
         self.play(
             frame.animate.reorient(11, 76, 0, ORIGIN, FRAME_HEIGHT),
             FadeOut(VGroup(token_rects, tokens, arrows), UP, time_span=(1, 2)),
@@ -2855,7 +2858,6 @@ class MJSpace(SimpleSpaceExample):
         emb.set_flat_stroke(False)
         emb_label = Tex(R"\vec{\textbf{E}}", font_size=30)
         emb_label.rotate(89 * DEGREES, RIGHT)
-        globals().update(locals())
         emb_label.add_updater(lambda m: m.move_to(1.1 * emb.get_end()))
         emb_label.suspend_updating()
 
